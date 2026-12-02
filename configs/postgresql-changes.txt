@@ -1,0 +1,9 @@
+# db-server: /etc/postgresql/18/main/postgresql.conf
+listen_addresses = 'localhost,10.20.20.5'
+
+# db-server: /etc/postgresql/18/main/pg_hba.conf (appended)
+host    all    all    172.16.1.10/32    scram-sha-256
+
+# App account (password prompted, never typed on the command line)
+sudo -u postgres createuser -P webapp
+sudo -u postgres createdb -O webapp appdb
