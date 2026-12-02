@@ -121,16 +121,6 @@ Two problems I ran into:
 
 The full write-up is in the [PDF report](segmented-network-firewall-report.pdf).
 
-## What I'd improve next
-
-- Drop known DNS noise from servers without logging it. The 10/min log limit was getting used up by background DNS retries, so some of the attacker's scan attempts went unlogged.
-- Make the router an internal NTP server.
-- Forward only port 80 until HTTPS is set up. Right now 443 shows `closed`, which tells an attacker a host is behind it.
-- Remove the WAN DHCP rule, which isn't needed now that the WAN is static.
-- Switch to key-only SSH.
-- Turn the "possible compromise" search into an automatic Splunk alert.
-- Put Splunk on its own management zone and only accept logs from the firewall.
-
 ## Repo layout
 
 - `configs/`: nftables ruleset, netplan files, sysctl setting, PostgreSQL changes
